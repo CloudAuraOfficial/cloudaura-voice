@@ -1,6 +1,5 @@
 from datetime import datetime
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -23,15 +22,15 @@ class ResolutionStatus(str, Enum):
 class InteractionRecord(BaseModel):
     call_sid: str
     caller_number: str
-    caller_name: Optional[str] = None
+    caller_name: str | None = None
     room_name: str
     start_time: datetime = Field(default_factory=datetime.utcnow)
-    end_time: Optional[datetime] = None
-    duration_seconds: Optional[int] = None
-    transcript: Optional[str] = None
-    intent: Optional[str] = None
+    end_time: datetime | None = None
+    duration_seconds: int | None = None
+    transcript: str | None = None
+    intent: str | None = None
     resolution_status: ResolutionStatus = ResolutionStatus.DROPPED
-    agent_notes: Optional[str] = None
+    agent_notes: str | None = None
 
 
 class HealthResponse(BaseModel):
@@ -42,4 +41,4 @@ class HealthResponse(BaseModel):
 
 class ErrorResponse(BaseModel):
     error: str
-    detail: Optional[str] = None
+    detail: str | None = None

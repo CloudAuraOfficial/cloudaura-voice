@@ -1,4 +1,3 @@
-from typing import Optional
 
 import structlog
 from fastapi import APIRouter, Form, HTTPException, Request, Response
@@ -76,7 +75,7 @@ async def twilio_status(
     request: Request,
     CallSid: str = Form(...),
     CallStatus: str = Form(...),
-    CallDuration: Optional[str] = Form(None),
+    CallDuration: str | None = Form(None),
     From: str = Form(...),
     To: str = Form(...),
 ) -> Response:

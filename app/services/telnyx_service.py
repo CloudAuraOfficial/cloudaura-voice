@@ -1,6 +1,6 @@
 import base64
 import time
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 import structlog
@@ -174,7 +174,7 @@ class TelnyxService:
         return "dropped"
 
 
-def _safe_int(value: Any) -> Optional[int]:
+def _safe_int(value: Any) -> int | None:
     """Convert a value to int, returning None on failure."""
     if value is None:
         return None

@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 import structlog
 from pyairtable import Api
@@ -17,7 +16,7 @@ class AirtableService:
         api = Api(settings.airtable_api_key)
         self._table = api.table(settings.airtable_base_id, settings.airtable_table_name)
 
-    async def create_interaction(self, record: InteractionRecord) -> Optional[str]:
+    async def create_interaction(self, record: InteractionRecord) -> str | None:
         """Create a new interaction record. Returns the Airtable record ID."""
         try:
             fields = {
@@ -43,13 +42,13 @@ class AirtableService:
         self,
         airtable_id: str,
         *,
-        end_time: Optional[datetime] = None,
-        duration_seconds: Optional[int] = None,
-        transcript: Optional[str] = None,
-        intent: Optional[str] = None,
-        resolution_status: Optional[ResolutionStatus] = None,
-        agent_notes: Optional[str] = None,
-        caller_name: Optional[str] = None,
+        end_time: datetime | None = None,
+        duration_seconds: int | None = None,
+        transcript: str | None = None,
+        intent: str | None = None,
+        resolution_status: ResolutionStatus | None = None,
+        agent_notes: str | None = None,
+        caller_name: str | None = None,
     ) -> bool:
         """Patch an existing interaction record with final call data."""
         try:
@@ -71,7 +70,7 @@ class AirtableService:
             )
             return False
 
-    async def find_by_call_sid(self, call_sid: str) -> Optional[dict]:
+    async def find_by_call_sid(self, call_sid: str) -> dict | None:
         """Return the first Airtable record matching the given Twilio CallSID."""
         try:
             formula = match({"caller_number": call_sid})

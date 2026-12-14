@@ -1,0 +1,5 @@
+# Lint config, pinned to the ruff version CI installs (.github/workflows/ci-cd.yml).
+[lint]
+# BLE001: the broad "except Exception" clauses are deliberate boundary handlers
+# (webhooks, Twilio/Airtable calls) that log the error and return a safe value.
+ignore = ["BLE001"]

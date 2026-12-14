@@ -1,6 +1,5 @@
 import asyncio
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 
 import structlog
 from livekit.agents import AutoSubscribe, JobContext, WorkerOptions, cli, llm
@@ -10,7 +9,11 @@ from livekit.plugins import deepgram, elevenlabs, openai, silero
 from app.config import get_settings
 from app.logging_config import configure_logging
 from app.models.schemas import InteractionRecord, ResolutionStatus
-from app.prompts.system_prompt import GREETING_MESSAGE, PERSONAL_AGENT_PROMPT, WEB_GREETING_MESSAGE
+from app.prompts.system_prompt import (
+    GREETING_MESSAGE,
+    PERSONAL_AGENT_PROMPT,
+    WEB_GREETING_MESSAGE,
+)
 from app.services.airtable_service import AirtableService
 
 logger = structlog.get_logger(__name__)
@@ -26,12 +29,12 @@ class CallSession:
         self.call_sid = call_sid
         self.caller_number = caller_number
         self.room_name = room_name
-        self.start_time = datetime.now(timezone.utc)
+        self.start_time = datetime.now(UTC)
         self.transcript_parts: list[str] = []
-        self.caller_name: Optional[str] = None
-        self.detected_intent: Optional[str] = None
+        self.caller_name: str | None = None
+        self.detected_intent: str | None = None
         self.resolution_status = ResolutionStatus.DROPPED
-        self.airtable_id: Optional[str] = None
+        self.airtable_id: str | None = None
 
 
 def _build_tts(settings):
@@ -152,7 +155,7 @@ async def _close_session(
     log,
 ) -> None:
     """Persist final transcript and metadata to Airtable."""
-    end_time = datetime.now(timezone.utc)
+    end_time = datetime.now(UTC)
     duration = int((end_time - session.start_time).total_seconds())
     transcript = "\n".join(session.transcript_parts)
 
